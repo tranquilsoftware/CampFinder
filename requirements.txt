@@ -1,0 +1,7 @@
+rich
+geopy
+requests
+shapely
+pyproj
+folium
+pyyaml

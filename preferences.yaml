@@ -1,0 +1,30 @@
+profile_name: default
+last_run: '2026-04-16T21:52:14'
+origin:
+  name: Beechford
+  lat: -41.0275491
+  lng: 146.9513643
+search:
+  max_dist_km: 250
+  near_river: true
+  max_river_m: 500
+  near_bush: true
+  max_bush_m: 5000
+  fee_filter: any
+  unmarked_only: true
+  unnamed_only: true
+scoring_weights:
+  river: 50
+  bush: 30
+  tags: 25
+  bonus_forestry_tas: 50
+  bonus_crown_land: 10
+  penalty_national_park: -15
+  penalty_private: -999
+data_sources:
+  osm: true
+  list_tasmania: true
+  wikicamps: true
+output:
+  mode: both
+  map_filename: campsites_map.html
