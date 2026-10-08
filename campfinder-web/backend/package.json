@@ -1,0 +1,16 @@
+{
+  "name": "campfinder-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts",
+    "typecheck": "tsc",
+    "test": "node --test src/**/*.test.ts",
+    "e2e": "node --network-family-autoselection-attempt-timeout=2000 src/e2e.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.1",
+    "typescript": "^7.0.2"
+  }
+}
