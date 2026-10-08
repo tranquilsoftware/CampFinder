@@ -71,11 +71,11 @@ class SearchConfig:
 # Network endpoints
 # ---------------------------------------------------------------------------
 
-OVERPASS_URL: str = "https://overpass-api.de/api/interpreter"
+OVERPASS_URL: str = "https://z.overpass-api.de/api/interpreter"
 
 LIST_WFS_URL: str = (
     "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/"
-    "OpenData/MapServer/7/query"
+    "OpenDataWFS/MapServer/26/query"
 )
 
 WIKICAMPS_CSV_URL: str = (
@@ -234,8 +234,8 @@ SCALE_TO_WEIGHT: dict[int, int] = {1: 10, 2: 20, 3: 30, 4: 40, 5: 50}
 
 # Substrings matched against MANAGE_BY / TENURE_TYPE fields (lowercased)
 LIST_CLASSIFY: dict[str, list[str]] = {
-    TENURE_FORESTRY: ["forestry"],
-    TENURE_NP:       ["parks", "pws", "wildlife"],
-    TENURE_PRIVATE:  ["private", "freehold"],
-    TENURE_CROWN:    ["crown", "natural resources"],
+    TENURE_FORESTRY: ["forestry", "timber", "hec", "hydro"],
+    TENURE_NP:       ["parks", "pws", "wildlife", "national park", "reserve", "conservation"],
+    TENURE_PRIVATE:  ["private", "freehold", "casement"],
+    TENURE_CROWN:    ["crown", "natural resources", "public", "authority"],
 }

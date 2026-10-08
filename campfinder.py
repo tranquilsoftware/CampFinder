@@ -59,7 +59,7 @@ def run_search(config: SearchConfig) -> None:
     console.print(Panel(
         f"Searching [bold]{config.max_dist_km} km[/bold] from "
         f"[bold]{config.origin_name}[/bold]"
-        + (f"  ·  near river (≤{config.max_river_m} m)" if config.near_river else "")
+        + (f"  ·  near river (<={config.max_river_m} m)" if config.near_river else "")
         + (f"  ·  near bush" if config.near_bush else "")
         + (f"  ·  [green]{config.fee_filter} sites[/green]" if config.fee_filter != "any" else ""),
         title="[bold cyan]Starting search[/bold cyan]",

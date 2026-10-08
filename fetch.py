@@ -124,9 +124,16 @@ def _overpass_query(query: str, cache_key: str) -> dict | None:
                 transient=True,
             ) as progress:
                 progress.add_task("Fetching from OpenStreetMap…", total=None)
+                headers = {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+                    "Accept": "application/json, text/javascript, */*; q=0.01",
+                    "Referer": "https://overpass-turbo.eu/",
+                    "Origin": "https://overpass-turbo.eu",
+                }
                 resp = requests.post(
                     OVERPASS_URL,
                     data={"data": query},
+                    headers=headers,
                     timeout=OVERPASS_TIMEOUT + 10,
                 )
             resp.raise_for_status()
@@ -325,7 +332,7 @@ def get_tenure(config: SearchConfig) -> dict:
             "geometry":     f"{w},{s},{e},{n}",
             "geometryType": "esriGeometryEnvelope",
             "inSR":         "4326",
-            "outFields":    "TENURE_TYPE,OWNER,RESERVE_NAME,MANAGE_BY",
+            "outFields":    "TEN_CLASS,FEAT_NAME,ACT",
             "returnGeometry": "true",
             "f":            "geojson",
             "outSR":        "4326",
@@ -341,9 +348,12 @@ def get_tenure(config: SearchConfig) -> dict:
                     transient=True,
                 ) as progress:
                     progress.add_task("Fetching LIST Tasmania tenure data…", total=None)
-                    resp = requests.get(LIST_WFS_URL, params=params, timeout=30)
+                    resp = requests.get(LIST_WFS_URL, params=params, headers={"User-Agent": "CampFinder/1.0 (contact@example.com)"}, timeout=30)
                 resp.raise_for_status()
-                raw_features = resp.json().get("features", [])
+                data = resp.json()
+                if "error" in data:
+                    raise requests.RequestException(f"ArcGIS Error: {data['error'].get('message')}")
+                raw_features = data.get("features", [])
                 _save_cache(cache_key, raw_features)
                 break
             except requests.RequestException as e:
@@ -364,9 +374,10 @@ def get_tenure(config: SearchConfig) -> dict:
 
     for feature in raw_features:
         props = feature.get("properties") or {}
-        manage_by   = str(props.get("MANAGE_BY",   "") or "").lower()
-        tenure_type = str(props.get("TENURE_TYPE", "") or "").lower()
-        combined    = manage_by + " " + tenure_type
+        ten_class = str(props.get("TEN_CLASS", "") or "").lower()
+        feat_name = str(props.get("FEAT_NAME", "") or "").lower()
+        act       = str(props.get("ACT", "") or "").lower()
+        combined  = ten_class + " " + feat_name + " " + act
 
         # Classify using LIST_CLASSIFY keyword map from config.py
         category = TENURE_CROWN  # default open
@@ -436,7 +447,7 @@ def get_wikicamps(config: SearchConfig) -> set[tuple[float, float]]:
                     transient=True,
                 ) as progress:
                     progress.add_task("Fetching WikiCamps AU…", total=None)
-                    resp = requests.get(WIKICAMPS_CSV_URL, timeout=20)
+                    resp = requests.get(WIKICAMPS_CSV_URL, headers={"User-Agent": "CampFinder/1.0 (contact@example.com)"}, timeout=20)
                 resp.raise_for_status()
                 coords_raw = _parse_wikicamps_csv(resp.text)
                 _save_cache(cache_key, coords_raw)

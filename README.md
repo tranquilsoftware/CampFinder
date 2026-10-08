@@ -33,7 +33,6 @@ Requires Python 3.10+.
 ## Usage
 
 ```bash
-cd campfinder
 python campfinder.py
 ```
 

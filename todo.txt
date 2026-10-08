@@ -1,0 +1,15 @@
+TODO
+ Convert PYTHON RICH CLI to web based playform,so mobile users can customise parameters on a obile, 
+
+Listmap: shows private/public property land
+Implement aprameter in algorithm: show private property camps (Default off)
+
+- kayaking mode: 
+highlight sections of river with big enolugh size of water catchment, enough gradient, highlight types of rock, there are maps in LISTmap (tasmania map) of types of rock geology.
+https://github.com/andrew-houghton/river-flow-3
+https://github.com/andrew-houghton/river_predict
+
+sources to add: 
+on listmap : hill side colour / grey. 
+-others use contour lines, 
+

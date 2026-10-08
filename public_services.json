@@ -1,0 +1,134 @@
+{
+  "currentVersion": 10.91,
+  "folders": [],
+  "services": [
+    {
+      "name": "Public/ABS_2011",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/ABS_2016",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/ABS_2021",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/CadastreAndAdministrative",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/CadastreAndAdministrativeV2",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/CadastreParcels",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/ClimateChange",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/COPpublic",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/Education",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/EmergencyManagementPublic",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/EnterpriseSuitabilityMapping2018",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/EnterpriseSuitabilityMapping2030",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/EnterpriseSuitabilityMapping2050",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/GeologicalAndSoils",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/Indexes",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/Infrastructure",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/MarineAndCoastal",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/MarineAndCoastalV2",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/MAXBiosecurityPublic",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/NaturalEnvironment",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/NaturalEnvironmentV2",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/NVAdata",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/OpenDataWFS",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/Planning",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/PlanningOnline",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/PWSPublic",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/SearchService",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/SES_FloodMapping_Calibration1",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/SES_FloodMapping_Calibration2",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/SES_FloodMapping",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/TopographyAndRelief",
+      "type": "MapServer"
+    },
+    {
+      "name": "Public/WildFisheries",
+      "type": "MapServer"
+    }
+  ]
+}
