@@ -1,4 +1,5 @@
 import { useReducer, useRef } from "react";
+import { fetchOsm } from "../../../backend/src/services/overpass";
 import type { ScoredCampsite, SearchConfig, SearchRequest, SearchResponse } from "../types";
 
 type SearchState = {
@@ -34,8 +35,10 @@ function reducer(state: SearchState, action: SearchAction): SearchState {
   }
 }
 
-async function postSearch(request: SearchRequest, signal: AbortSignal): Promise<SearchResponse> {
-  if (import.meta.env.MODE === "mock") return (await import("../mock")).mockSearch(request.config);
+// The browser fetches OSM from Overpass for this origin and radius; the backend adds LIST tenure and scores.
+async function postSearch(config: SearchConfig, signal: AbortSignal): Promise<SearchResponse> {
+  if (import.meta.env.MODE === "mock") return (await import("../mock")).mockSearch(config);
+  const request: SearchRequest = { config, ...(await fetchOsm(config)), wikicamps: [] }; // no WikiCamps source yet
   const res = await fetch("/api/search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -51,12 +54,12 @@ export function useSearch() {
   const [state, dispatch] = useReducer(reducer, initial);
   const inFlight = useRef<AbortController | null>(null);
 
-  async function search(request: SearchRequest) {
+  async function search(config: SearchConfig) {
     inFlight.current?.abort(); // a newer search wins; the old response is dropped
     const ctrl = (inFlight.current = new AbortController());
-    dispatch({ type: "SEARCH_REQUEST", config: request.config });
+    dispatch({ type: "SEARCH_REQUEST", config });
     try {
-      const response = await postSearch(request, ctrl.signal);
+      const response = await postSearch(config, ctrl.signal);
       if (!ctrl.signal.aborted) dispatch({ type: "SEARCH_SUCCESS", response, receivedAt: Date.now() });
     } catch (err) {
       if (!ctrl.signal.aborted) dispatch({ type: "SEARCH_ERROR", error: (err as Error).message });

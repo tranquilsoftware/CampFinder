@@ -1,6 +1,6 @@
 // Browser-side OSM fetching: builds the OSM half of a SearchRequest. The backend
-// no longer calls Overpass. Phase 3 moves this into the frontend; until then
-// src/e2e.ts uses it to play the browser's part.
+// never calls Overpass. The frontend imports this (hooks/useSearch.ts); src/e2e.ts
+// uses it to play the browser's part.
 //
 // Browser-safe: form body + no custom headers = a CORS "simple" request, no preflight.
 import type { BBox, Campsite, Geometry, SearchConfig } from "../types.ts";

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 type Props = {
-  busy: string | null; // e.g. "Loading map data…", "Searching…"
+  busy: string | null; // e.g. "Searching…"
   errors: string[];
   warning: string | null;
   receivedAt: number | null;

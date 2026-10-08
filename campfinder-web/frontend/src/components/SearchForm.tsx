@@ -5,7 +5,7 @@ type Props = {
   onChange: (config: SearchConfig) => void;
   onSubmit: () => void;
   onClear: () => void;
-  busy: boolean; // geometry loading or a search in flight
+  busy: boolean; // a search (Overpass + scoring) in flight
 };
 
 // Number inputs can be momentarily empty (NaN while typing); show that as "" and

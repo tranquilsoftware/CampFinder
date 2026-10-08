@@ -6,8 +6,8 @@ The browser posts the OpenStreetMap layers (candidate sites, waterways, forests)
 backend. The backend fetches LIST Tasmania land tenure, scores, and ranks. This keeps
 the function under Netlify's 10 s limit.
 
-Today the frontend posts a fixed fixture, `frontend/public/fixtures/golconda.json`
-(real OSM data, 20 km around Golconda). It does not query Overpass yet; see Known limits.
+On each search the browser queries Overpass for the form's origin and radius
+(`fetchOsm` in `backend/src/services/overpass.ts`, imported by `frontend/src/hooks/useSearch.ts`).
 
 ## Backend
 
@@ -45,7 +45,7 @@ React + Vite + Tailwind v4 + react-leaflet. Types are re-exported from `backend/
 cd frontend
 npm install
 npm run dev:mock   # canned results, no backend needed
-npm run dev        # proxies /api to the backend on :8787, posting the Golconda fixture geometry
+npm run dev        # live: Overpass from the browser, /api proxied to the backend on :8787
 npm run build      # typecheck + static build to dist/
 ```
 
@@ -57,16 +57,14 @@ to `frontend/dist` and serves `backend/netlify/functions/`; each function sets i
 
 ## Known limits
 
-**Fixture geometry.** `useGeometry` loads the Golconda fixture once. Origin and radius
-change scoring and the map view, not the candidate set, so a search away from
-Golconda returns Golconda sites. Next step: call `fetchOsm` from
-`backend/src/services/overpass.ts` (already browser-safe) with the search config.
+**Overpass on every search.** Each Search or Refresh re-runs the three Overpass queries,
+one at a time (parallel queries get 429s), even if only a filter changed. Nothing is cached.
 
 **Request size.** Netlify caps a function request body at 6 MB. A live 75 km search
 around Golconda posts about 2.9 MB of OSM geometry, and the payload grows with the
 search area. Scaling by area puts the 6 MB cap at about a 105 km radius on solid land;
 the coast trims that, so the real figure is a bit higher. Re-measure with `npm run e2e`.
-The fixture is 0.5 MB. Accepted for the MVP. Options when it bites: round coordinates
+Accepted for the MVP. Options when it bites: round coordinates
 and simplify waterway and forest lines in the browser, or fetch Overpass server-side
 (this conflicts with the 10 s function limit).
 
@@ -75,7 +73,7 @@ on LIST, against Netlify's 10 s limit. `LIST_TIMEOUT_MS` (8 s) drops tenure rath
 than failing, and `tenure_error` then says so.
 
 **Clustered results.** Each OSM way is its own candidate, so one patch of many small
-ways can fill the list. With the fixture, all top 50 results are `landuse=grass` ways
+ways can fill the list. In a 20 km search around Golconda, all top 50 results are `landuse=grass` ways
 in one patch of roughly 250 × 330 m in Launceston's northern suburbs, each about
 500 m from the river and next to bush. The scores are right and match the CLI.
 Spreading results out (for example, keeping the best site per few hundred metres) is

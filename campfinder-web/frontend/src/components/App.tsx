@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { useGeometry } from "../hooks/useGeometry";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useSearch } from "../hooks/useSearch";
 import type { Row, ScoredCampsite, SearchConfig } from "../types";
@@ -45,10 +44,9 @@ function toRows(results: ScoredCampsite[], origin: SearchConfig["origin"], fee: 
 
 export default function App() {
   const [config, setConfig] = useLocalStorage("campfinder.config.v1", DEFAULT_CONFIG);
-  const { loading: geoLoading, error: geoError, ...geometry } = useGeometry();
   const { state, search } = useSearch();
   const [selected, setSelected] = useState<{ id: string } | null>(null);
-  const busy = geoLoading ? "Loading map data…" : state.loading ? "Searching…" : null;
+  const busy = state.loading ? "Searching…" : null;
   const tenureWarning = state.metadata?.tenure_error
     ? `Land tenure unavailable (${state.metadata.tenure_error}). Private land is NOT excluded from these results.`
     : null;
@@ -66,18 +64,18 @@ export default function App() {
         <h1 className="text-lg font-bold tracking-tight">CampFinder</h1>
         <SyncStatus
           busy={busy}
-          errors={[geoError, state.error].filter((e) => e !== null)}
+          errors={state.error ? [state.error] : []}
           warning={tenureWarning}
           receivedAt={state.receivedAt}
           elapsedMs={state.metadata?.elapsed_ms ?? null}
-          onRefresh={state.config ? () => search({ config: state.config!, ...geometry }) : null}
+          onRefresh={state.config ? () => search(state.config!) : null}
         />
       </header>
 
       <SearchForm
         config={config}
         onChange={setConfig}
-        onSubmit={() => search({ config, ...geometry })}
+        onSubmit={() => search(config)}
         onClear={() => setConfig(DEFAULT_CONFIG)}
         busy={busy !== null}
       />
