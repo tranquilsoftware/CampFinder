@@ -70,8 +70,13 @@ The fixture is 0.5 MB. Accepted for the MVP. Options when it bites: round coordi
 and simplify waterway and forest lines in the browser, or fetch Overpass server-side
 (this conflicts with the 10 s function limit).
 
-**Clustered results.** Each OSM `landuse=grass` way is its own candidate. Around
-Golconda, all top 50 results are small grass ways in one patch of roughly 250 × 330 m
-in Launceston's northern suburbs, each about 500 m from the river and next to bush.
-The scores are right and match the CLI. Spreading results out (for example, keeping
-the best site per few hundred metres) is a product change, not a bug fix.
+**Function time.** A live 75 km search spent 8.8 s in `/api/search`, mostly waiting
+on LIST, against Netlify's 10 s limit. `LIST_TIMEOUT_MS` (8 s) drops tenure rather
+than failing, and `tenure_error` then says so.
+
+**Clustered results.** Each OSM way is its own candidate, so one patch of many small
+ways can fill the list. With the fixture, all top 50 results are `landuse=grass` ways
+in one patch of roughly 250 × 330 m in Launceston's northern suburbs, each about
+500 m from the river and next to bush. The scores are right and match the CLI.
+Spreading results out (for example, keeping the best site per few hundred metres) is
+a product change, not a bug fix.
